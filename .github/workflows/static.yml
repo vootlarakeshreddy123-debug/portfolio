@@ -1,3 +1,4 @@
+
 name: Deploy static content to Pages
 
 on:
@@ -37,6 +38,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+
+      - name: Wait for GitHub artifact indexing
+        run: sleep 30
 
       - id: deployment
         uses: actions/deploy-pages@v5
